@@ -1,17 +1,18 @@
 import './styles/code-editor.scss';
 import './userWorkers';
 import { Button } from '@syren-dev-tech/confects/buttons';
-import { getClassName } from '@syren-dev-tech/confects/helpers';
+import { getClassName } from '@syren-dev-tech/concauses/props';
 import { HTML_DivProps } from '@syren-dev-tech/confects/types';
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import * as monaco from 'monaco-editor';
 
 const BORDER_SIZE = 2;
+const DOUBLE = 2;
 
-export type CodeEditorProps = {
+export interface CodeEditorProps extends HTML_DivProps {
     id: string
     heading?: ReactNode
-} & HTML_DivProps;
+}
 
 export function CodeEditor(
     {
@@ -20,7 +21,7 @@ export function CodeEditor(
         heading,
         defaultValue,
         ...props
-    }: CodeEditorProps
+    }: Readonly<CodeEditorProps>
 ) {
 
     const [editor, setEditor] = useState<monaco.editor.IStandaloneCodeEditor | null>(null);
@@ -28,9 +29,9 @@ export function CodeEditor(
 
     useEffect(() => {
         if (monacoRef.current) {
-            setEditor((editor) => {
-                if (editor)
-                    return editor;
+            setEditor((prev) => {
+                if (prev)
+                    return prev;
 
                 if (!monacoRef.current)
                     return null;
@@ -52,12 +53,12 @@ export function CodeEditor(
             const rect = monacoRef.current.getBoundingClientRect();
 
             editor.layout({
-                width: rect.width - BORDER_SIZE * 2,
-                height: rect.height - BORDER_SIZE * 2
+                height: rect.height - BORDER_SIZE * DOUBLE,
+                width: rect.width - BORDER_SIZE * DOUBLE
             });
         };
 
-        window.requestAnimationFrame(() => resize());
+        globalThis.requestAnimationFrame(() => resize());
 
         window.addEventListener('resize', resize);
 
@@ -89,8 +90,11 @@ export function CodeEditor(
                     if (!content)
                         return;
 
-                    const file = new File([content], (heading || 'download.md').toString());
-                    const url = window.URL.createObjectURL(file);
+                    const fileName = typeof heading === 'string' || typeof heading === 'number'
+                        ? `${heading}`
+                        : 'download.md';
+                    const file = new File([content], fileName);
+                    const url = globalThis.URL.createObjectURL(file);
                     const a = document.createElement('a');
 
                     a.href = url;

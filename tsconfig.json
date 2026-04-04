@@ -1,7 +1,5 @@
 {
     "compilerOptions": {
-        "baseUrl": "./",
-        "esModuleInterop": false,
         "module": "ESNext",
         "outDir": "./dist",
         "rootDir": ".",
@@ -12,6 +10,9 @@
             "DOM",
             "DOM.Iterable",
             "ESNext"
+        ],
+        "types": [
+            "node"
         ],
         // Bundler stuff
         "allowJs": true,
@@ -34,8 +35,7 @@
         "strict": true,
     },
     "include": [
-        "lib",
-        "src"
+        "lib"
     ],
     "exclude": [
         "./**/*.mjs",

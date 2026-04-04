@@ -1,9 +1,12 @@
 import './styles/text-editor.scss';
 import { Button } from '@syren-dev-tech/confects/buttons';
-import { getClassName } from '@syren-dev-tech/confects/helpers';
 import { HTML_TextAreaProps } from '@syren-dev-tech/confects/types';
 import { Icon } from '@syren-dev-tech/confects/decorations';
 import { useEffect, useRef, useState } from 'react';
+import { getClassName } from '@syren-dev-tech/concauses/props';
+
+const TIMEOUT_MS = 500;
+const FADEOUT_MS = 1000;
 
 export type TextEditorProps = HTML_TextAreaProps;
 
@@ -11,7 +14,7 @@ export function TextEditor(
     {
         className,
         ...props
-    }: TextEditorProps
+    }: Readonly<TextEditorProps>
 ) {
 
     const [status, setStatus] = useState('');
@@ -27,20 +30,20 @@ export function TextEditor(
             if (statusRef.current)
                 statusRef.current.classList.remove('fading');
 
-            const a = setTimeout(() => {
+            const timeout = setTimeout(() => {
                 if (!statusRef.current)
                     return;
 
                 statusRef.current.classList.add('fading');
 
-                const a = setTimeout(() => {
+                const innerTimeout = setTimeout(() => {
                     setStatus('');
-                }, 1000);
+                }, FADEOUT_MS);
 
-                setAnim(a);
-            }, 500);
+                setAnim(innerTimeout);
+            }, TIMEOUT_MS);
 
-            setAnim(a);
+            setAnim(timeout);
         }
     }, [status]);
 
