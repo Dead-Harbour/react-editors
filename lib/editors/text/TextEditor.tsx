@@ -1,9 +1,9 @@
 import './styles/text-editor.scss';
-import { Button } from '@syren-dev-tech/confects/buttons';
-import { HTML_TextAreaProps } from '@syren-dev-tech/confects/types';
-import { Icon } from '@syren-dev-tech/confects/decorations';
+import { Button } from '@dead-harbour/react-elements/buttons';
+import { HTML_TextAreaProps } from '@dead-harbour/react-elements/types';
+import { Icon } from '@dead-harbour/react-elements/decorations';
 import { useEffect, useRef, useState } from 'react';
-import { getClassName } from '@syren-dev-tech/concauses/props';
+import { getClassName } from '@dead-harbour/shipshape/props';
 
 const TIMEOUT_MS = 500;
 const FADEOUT_MS = 1000;
@@ -18,33 +18,39 @@ export function TextEditor(
 ) {
 
     const [status, setStatus] = useState('');
-    const [anim, setAnim] = useState(null as NodeJS.Timeout | null);
 
     const ref = useRef(null as HTMLTextAreaElement | null);
     const statusRef = useRef(null as HTMLDivElement | null);
+    const timeoutRef = useRef(null as NodeJS.Timeout | null);
+    const fadeoutRef = useRef(null as NodeJS.Timeout | null);
 
     useEffect(() => {
         if (status) {
-            if (anim)
-                clearTimeout(anim);
+            if (timeoutRef.current)
+                clearTimeout(timeoutRef.current);
+            if (fadeoutRef.current)
+                clearTimeout(fadeoutRef.current);
             if (statusRef.current)
                 statusRef.current.classList.remove('fading');
 
-            const timeout = setTimeout(() => {
+            timeoutRef.current = setTimeout(() => {
                 if (!statusRef.current)
                     return;
 
                 statusRef.current.classList.add('fading');
 
-                const innerTimeout = setTimeout(() => {
+                fadeoutRef.current = setTimeout(() => {
                     setStatus('');
                 }, FADEOUT_MS);
-
-                setAnim(innerTimeout);
             }, TIMEOUT_MS);
-
-            setAnim(timeout);
         }
+
+        return () => {
+            if (timeoutRef.current)
+                clearTimeout(timeoutRef.current);
+            if (fadeoutRef.current)
+                clearTimeout(fadeoutRef.current);
+        };
     }, [status]);
 
     return <div

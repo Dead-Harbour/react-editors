@@ -1,8 +1,8 @@
 import './styles/code-editor.scss';
 import './userWorkers';
-import { Button } from '@syren-dev-tech/confects/buttons';
-import { getClassName } from '@syren-dev-tech/concauses/props';
-import { HTML_DivProps } from '@syren-dev-tech/confects/types';
+import { Button } from '@dead-harbour/react-elements/buttons';
+import { getClassName } from '@dead-harbour/shipshape/props';
+import { HTML_DivProps } from '@dead-harbour/react-elements/types';
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import * as monaco from 'monaco-editor';
 
@@ -43,7 +43,7 @@ export function CodeEditor(
         }
 
         return () => editor?.dispose();
-    }, [monacoRef.current]);
+    }, [defaultValue, editor]);
 
     useEffect(() => {
         const resize = () => {

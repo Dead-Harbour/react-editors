@@ -1,42 +1,42 @@
 {
     "author": "chrisofnormandy",
-    "description": "A collection of React / JSX components.",
+    "description": "React elements for text and code editors.",
     "keywords": [],
     "license": "MIT",
-    "name": "@syren-dev-tech/confects-editors",
-    "packageManager": "yarn@4.13.0",
+    "name": "@dead-harbour/react-editors",
+    "packageManager": "yarn@4.16.0",
     "type": "module",
-    "version": "0.2.0-0",
+    "version": "1.0.0",
     "files": [
         "dist"
     ],
     "exports": {
-        "./style.css": "./dist/confects-editors.css",
+        "./style.css": "./dist/react-editors.css",
         ".": {
             "types": "./dist/lib/editors.d.ts",
-            "import": "./dist/confects-editors.js",
+            "import": "./dist/react-editors.js",
             "require": null
         }
     },
     "dependencies": {
-        "@syren-dev-tech/concauses": "^0.1.3",
-        "@syren-dev-tech/confects": "^0.2.1-2",
-        "@syren-dev-tech/confetti": "^0.2.1-0",
+        "@dead-harbour/react-elements": "1.0.0",
+        "@dead-harbour/scss-rigging": "1.0.1",
+        "@dead-harbour/shipshape": "1.0.0",
         "monaco-editor": "^0.55.1",
-        "sass": "^1.99.0"
+        "sass": "^1.100.0"
     },
     "devDependencies": {
-        "@types/node": "^25.5.2",
-        "@types/react": "^19.2.14",
+        "@types/node": "^25.9.1",
+        "@types/react": "^19.2.16",
         "@types/react-dom": "^19.2.3",
-        "@vitejs/plugin-react": "^6.0.1",
-        "eslint": "^9.39.4",
-        "knip": "^6.3.0",
-        "react": "^19.2.4",
-        "react-dom": "^19.2.4",
-        "tsc-alias": "^1.8.16",
-        "typescript": "^6.0.2",
-        "vite": "^8.0.3"
+        "@vitejs/plugin-react": "^6.0.2",
+        "eslint": "^10.4.1",
+        "knip": "^6.15.0",
+        "react": "^19.2.7",
+        "react-dom": "^19.2.7",
+        "tsc-alias": "^1.8.17",
+        "typescript": "^6.0.3",
+        "vite": "^8.0.16"
     },
     "peerDependencies": {
         "react": ">=19",
