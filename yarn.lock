@@ -116,7 +116,7 @@ __metadata:
   resolution: "@dead-harbour/react-editors@workspace:."
   dependencies:
     "@dead-harbour/react-elements": "npm:1.0.0"
-    "@dead-harbour/scss-rigging": "npm:1.0.1"
+    "@dead-harbour/scss-rigging": "npm:1.0.3"
     "@dead-harbour/shipshape": "npm:1.0.0"
     "@types/node": "npm:^25.9.1"
     "@types/react": "npm:^19.2.16"
@@ -162,6 +162,15 @@ __metadata:
   peerDependencies:
     sass: ">=1.87"
   checksum: 10c0/a9718f1dc3ad44a6391266c0090ab5531a427ba97d4b5dda17bdfd1ac65e66e2e7ff72cc2ed9be09a539d4d3c2f83a9ee26565cb054754b93b5d0820ec30dcd3
+  languageName: node
+  linkType: hard
+
+"@dead-harbour/scss-rigging@npm:1.0.3":
+  version: 1.0.3
+  resolution: "@dead-harbour/scss-rigging@npm:1.0.3::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40dead-harbour%2Fscss-rigging%2F1.0.3%2F0020c3d8944223f5338b48192a113f4333389b56"
+  peerDependencies:
+    sass: ">=1.87"
+  checksum: 10c0/a24fddaffaab082a02750b418b7bc7a459bd43660395ca9b85a713f3f965145ee3c236c4eb52793fcc9a99a1fc7ef2b5edf37d6fe4b16c4caa9ca187258f7a70
   languageName: node
   linkType: hard
 

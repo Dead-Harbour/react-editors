@@ -20,7 +20,7 @@
     },
     "dependencies": {
         "@dead-harbour/react-elements": "1.0.0",
-        "@dead-harbour/scss-rigging": "1.0.1",
+        "@dead-harbour/scss-rigging": "1.0.3",
         "@dead-harbour/shipshape": "1.0.0",
         "monaco-editor": "^0.55.1",
         "sass": "^1.100.0"
